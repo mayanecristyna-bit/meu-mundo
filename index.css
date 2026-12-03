@@ -1,4 +1,4 @@
- /*Index*/
+/*Index*/
 
 *{
   padding: 0;
@@ -49,49 +49,53 @@ header{
 }
 
 .banner-carrossel{
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  aspect-ratio: 11 / 5;
+  overflow: hidden;
   position: relative;
-  width: 90vw;
-  height: 55vh;
-  margin: auto;
-  background: #222;
   border-radius: 15px;
   border: 2px solid #000;
   box-shadow: 0 4px 8px #222;
-  margin-top: 10px;
-  overflow: hidden;
 }
+
 .slides{
   display: flex;
   height: 100%;
   transition: transform 0.5s ease-in-out;
 }
+
 .slide{
   min-width: 100%;
   height: 100%;
 }
+
 .slide img{
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
-  box-sizing: border-box;
+  object-position: center;
+  image-rendering: auto;
 }
 
-.dots{
+.pontos{
   position: absolute;
   bottom: 12px;
   right: 15px;
   display: flex;
   gap: 8px;
 }
-.dot{
-  width: 12px;
+.ponto{
+  width: 100%;
   height: 5px;
   background: #fff;
   opacity: 0.6;
   cursor: pointer;
   transition: 0.3s;
 }
-.dot.active{
+.ponto.active{
   background: powderblue;
   width: 22px;
   opacity: 1;
@@ -169,21 +173,117 @@ body.tls{
     margin: 0px;
     justify-content: center;
     align-items: center;
-    display: block;
+    display: flex;
     overflow: auto;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 header.tls{
-    background-color: #4c1d95 ;
+    background-color: #4c1d95;
     padding: 5px 5px;
     color: white;
     font-family: 'open sans';
     min-width: 250px;
+
+    padding: 10px 90vh;
 }
 
  header.tls h3{
   font-size: 18px;
   font-family: 'Cinzel', serif;
+}
+
+.botao{
+  color: #000;
+  text-decoration: none;
+}
+
+/* Botão do menu */
+.menu-hamburguer {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.botao-menu {
+    background: white;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.botao-menu span {
+    width: 27px;
+    height: 3px;
+    background: #000;
+    border-radius: 5px;
+    display: block;
+}
+
+.botao-menu {
+    position: relative;
+    z-index: 1001; 
+    transition: 0.3s;
+}
+
+.botao-menu span {
+    transition: 0.3s;
+}
+
+.botao-menu.ativo span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.botao-menu.ativo span:nth-child(2) {
+    opacity: 0;
+}
+
+.botao-menu.ativo span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+
+.links-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background: rgba(224, 204, 240, 0.9);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border-right:  2px solid #222;
+}
+
+.links-menu.ativo {
+    display: flex;
+}
+
+.links-menu a {
+    color: #000;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.links-menu a:hover {
+    transform: scale(1.1);
+}
+
+main.tls{
+  display: flex;
+  flex: 1;
 }
 
 .container-tls{
@@ -230,17 +330,13 @@ header.tls{
     text-decoration: none;
 }
 
-.voltar{
-  background-color: white;
-  padding: 15px;
-  border-radius: 15px;
-  margin-bottom: 50px;
-  width: 20%;
-}
-
-.botao{
-  color: #000;
-  text-decoration: none;
+footer{
+    text-align: center;
+    background-color: #4c1d95;
+    padding: 15px 30px;
+    font-size: 18px;
+    width: 100%;
+    color: white;
 }
 
 @media screen and (max-width: 768px){
@@ -254,16 +350,14 @@ header.tls{
         width: 180px;
     }
  
-    .slide1{
-        position: relative;
-    }
-
-
-
     .container-tls{
         display: flex;
         overflow: auto;
         gap: 20px;
     }
 
+    .banner-carrossel {
+        width: 94%;
+        aspect-ratio: 3 / 3;
+    }
 }
